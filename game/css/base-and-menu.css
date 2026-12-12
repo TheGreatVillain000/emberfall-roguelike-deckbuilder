@@ -1,0 +1,93 @@
+/* EMBERFALL — base layout, top bar, menu, buttons, modal */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#f5ead9;--dim:#c9b391;--gold:#ffb347;--ember:#ff6b35;--ember2:#ff2e63;
+  --panel:rgba(28,16,24,.88);--panel2:rgba(46,26,34,.92);--line:#7a4a3a;
+  --good:#7be495;--bad:#ff5d5d;--blue:#6ec3ff;--violet:#c39bff;
+}
+html,body{height:100%}
+body{
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(1200px 700px at 50% -10%,#5a2333 0%,#2a1220 45%,#140812 100%);
+  overflow-x:hidden;min-height:100vh;
+}
+#bg-embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bg-embers i{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#ffd27a,#ff6b35 60%,transparent 70%);opacity:.75;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-108vh) translateX(4vw);opacity:0}}
+#app{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:8px 16px 14px}
+.hidden{display:none!important}
+kbd{background:#0008;border:1px solid #ffffff44;border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.82em;font-family:inherit}
+button{font-family:inherit;cursor:pointer}
+.btn{background:linear-gradient(180deg,#4a2a33,#331b26);color:var(--ink);border:2px solid var(--line);
+  border-radius:12px;padding:10px 20px;font-size:1rem;font-weight:700;transition:transform .12s,box-shadow .12s,border-color .12s}
+.btn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold);box-shadow:0 6px 18px #0009}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn-primary{background:linear-gradient(180deg,#ff8c42,#e64a1f);border-color:#ffc46b;color:#fff7ea;text-shadow:0 1px 2px #0008}
+.btn-huge{font-size:1.35rem;padding:15px 38px;border-radius:16px}
+.icon-btn{background:#0006;color:var(--ink);border:1.5px solid #ffffff33;border-radius:9px;width:32px;height:32px;font-size:.95rem;font-weight:800;flex:none}
+.icon-btn:hover{border-color:var(--gold)}
+
+/* top bar */
+#topbar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;background:var(--panel);
+  border:1.5px solid var(--line);border-radius:14px;padding:6px 12px;margin-bottom:8px;box-shadow:0 8px 24px #000a;white-space:nowrap}
+.tb-left,.tb-mid,.tb-right{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+.tb-mid{flex:1}
+.tb-logo{font-weight:900;letter-spacing:1px;color:var(--gold)}
+.tb-pill{background:#0007;border:1px solid #ffffff2c;border-radius:999px;padding:2px 9px;font-size:.8rem;font-weight:700}
+.tb-pill.dim{color:var(--dim);font-weight:600}
+.tb-stat{font-size:.98rem;font-weight:800}
+.tb-stat.clickable{cursor:pointer}.tb-stat.clickable:hover{color:var(--gold)}
+.tb-relics,.tb-potions{display:flex;gap:4px}
+.tb-relics span,.tb-potions span{font-size:1.05rem;background:#0006;border:1px solid #ffffff2c;border-radius:8px;padding:1px 5px}
+.tb-potions span{cursor:pointer}.tb-potions span:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tb-potions .empty{opacity:.3;cursor:default}
+
+/* menu */
+.screen{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.menu-hero{text-align:center;padding:6vh 10px 4vh}
+.menu-ember{font-size:4.6rem;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 0 26px #ff6b35aa)}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.06)}}
+.game-title{font-size:clamp(3.4rem,10vw,6.4rem);font-weight:900;letter-spacing:4px;line-height:1;
+  background:linear-gradient(180deg,#ffe9b0,#ffb347 45%,#ff6b35 75%,#c92c4d);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px #000c)}
+.game-title span{background:linear-gradient(180deg,#fff3d6,#ff8c42);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-size:1.18rem;color:var(--dim);margin:16px auto 20px;max-width:640px;line-height:1.55}
+.tagline em{color:var(--gold)}
+.menu-features{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.menu-features span{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:700}
+.menu-row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:20px}
+.seed-label{font-weight:800;color:var(--dim);display:flex;gap:8px;align-items:center}
+.seed-label input{background:#0008;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:1rem;width:150px}
+.menu-foot{margin-top:26px;color:var(--dim)}
+.screen-title{text-align:center;font-size:1.85rem;font-weight:900;letter-spacing:1px;margin:8px 0 2px;color:#ffe2ae;text-shadow:0 3px 10px #000}
+.screen-title.huge{font-size:3.2rem}
+.screen-sub{text-align:center;color:var(--dim);font-size:1rem;margin-bottom:10px;line-height:1.45}
+
+/* modal + toast */
+#modal-backdrop{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
+#modal{position:relative;background:linear-gradient(180deg,#3a2030,#24121e);border:2px solid var(--gold);border-radius:18px;
+  max-width:860px;width:100%;max-height:88vh;overflow:auto;padding:24px 26px;box-shadow:0 24px 60px #000}
+#modal-close{position:absolute;top:12px;right:12px}
+#modal-title{font-size:1.5rem;margin-bottom:14px;color:#ffe2ae}
+#modal-body{line-height:1.6}
+#modal-body h4{margin:14px 0 5px;color:var(--gold)}
+#modal-body ul{margin-left:20px}
+.deck-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;background:#1d0f18ee;border:2px solid var(--gold);
+  color:#ffe2ae;font-weight:800;border-radius:12px;padding:12px 22px;box-shadow:0 12px 30px #000;animation:fadein .25s ease}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  #bg-embers{display:none}
+}
+@media (max-width:760px){
+  .tb-mid{order:3;flex-basis:100%}
+  .screen-title{font-size:1.6rem}
+}
+
+/* screenshot/demo states render final state immediately */
+body.shot-mode .screen{animation:none}
+body.shot-mode #player-sprite,body.shot-mode .enemy .sprite,body.shot-mode .menu-ember,
+body.shot-mode .rest-art,body.shot-mode .map-node.available{animation:none}
+body.shot-mode #bg-embers{display:none}

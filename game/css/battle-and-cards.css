@@ -1,0 +1,95 @@
+/* EMBERFALL — battlefield, units, intents, HUD, cards */
+#battlefield{position:relative;border:2px solid var(--line);border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#3d1830 0%,#5c2438 42%,#7a3226 68%,#2c1410 100%);
+  min-height:318px;box-shadow:inset 0 0 90px #000b,0 14px 34px #000a}
+#bf-sky{position:absolute;inset:0}
+.bf-moon{position:absolute;top:18px;right:7%;width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#fff6da,#ffd27a 55%,#e08a3c);box-shadow:0 0 60px 18px #ffb34755}
+.bf-spire{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);width:0;height:0;
+  border-left:105px solid transparent;border-right:105px solid transparent;border-bottom:228px solid #1c0d18;opacity:.82}
+.bf-ground{position:absolute;left:0;right:0;bottom:0;height:80px;
+  background:linear-gradient(180deg,#4a2418,#1e0f0c);border-top:3px solid #ff8c4255}
+#combat-banner{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:6;
+  background:#140812d9;border:2px solid var(--gold);color:#ffe2ae;font-weight:900;font-size:1.25rem;
+  border-radius:14px;padding:9px 26px;letter-spacing:1px;box-shadow:0 10px 26px #000}
+#player-zone{position:absolute;left:5%;bottom:20px;width:196px;text-align:center;z-index:3}
+#player-sprite{font-size:4.7rem;line-height:1.1;filter:drop-shadow(0 12px 14px #000c) drop-shadow(0 0 22px #ffb34766);
+  animation:bob 3s ease-in-out infinite}
+#player-sprite.hit{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-9px) rotate(-3deg)}60%{transform:translateX(8px) rotate(2deg)}}
+#enemy-zone{position:absolute;right:3%;bottom:18px;display:flex;gap:20px;align-items:flex-end;z-index:3}
+.enemy{width:182px;text-align:center;position:relative;transition:transform .15s}
+.enemy .sprite{font-size:4.3rem;line-height:1.12;filter:drop-shadow(0 12px 14px #000c);animation:bob 3.4s ease-in-out infinite}
+.enemy.boss{width:228px}.enemy.boss .sprite{font-size:5.7rem}
+.enemy.hit .sprite{animation:shake .4s ease}
+.enemy.dead{opacity:0;transform:translateY(26px) scale(.8);pointer-events:none}
+.enemy.targetable{cursor:pointer}
+.enemy.targetable .sprite{filter:drop-shadow(0 0 20px #ffd27a) drop-shadow(0 12px 14px #000c)}
+.enemy.targetable:hover{transform:scale(1.05)}
+.unit-name{font-weight:900;font-size:.98rem;text-shadow:0 2px 5px #000;margin:2px 0 5px}
+.hpbar{position:relative;height:21px;background:#000b;border:2px solid #ffffff55;border-radius:999px;overflow:hidden}
+.hpbar>div{height:100%;background:linear-gradient(90deg,#e63b3b,#ff7a4d);transition:width .45s ease}
+#player-hpfill{background:linear-gradient(90deg,#2ea85c,#7be495)}
+.hpbar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.92rem;text-shadow:0 1px 3px #000}
+.intent{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-wrap:nowrap;background:#140812e6;border:2px solid var(--gold);color:#ffe9b0;
+  border-radius:999px;padding:3px 12px;font-weight:900;font-size:.95rem;margin-bottom:5px;box-shadow:0 6px 16px #000a}
+.intent.danger{border-color:#ff5d5d;color:#ffc9c9}
+.intent small{font-weight:700;color:var(--dim);font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
+.badges{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:5px;min-height:24px}
+.badge{background:#000c;border:1.5px solid #ffffff44;border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:800}
+.badge.block{border-color:var(--blue);color:#cdeaff}
+.badge.buff{border-color:var(--good);color:#d6ffe2}
+.badge.debuff{border-color:var(--bad);color:#ffd2d2}
+.badge.poison{border-color:#a6e34d;color:#ecffd2}
+#floaters{position:absolute;inset:0;pointer-events:none;z-index:7}
+.floater{position:absolute;font-weight:900;font-size:1.7rem;text-shadow:0 2px 6px #000;animation:floatup 1.05s ease forwards}
+@keyframes floatup{from{opacity:0;transform:translateY(12px) scale(.8)}25%{opacity:1}to{opacity:0;transform:translateY(-58px) scale(1.12)}}
+
+/* HUD */
+#combat-hud{display:flex;align-items:center;gap:13px;margin:9px 0 2px;flex-wrap:nowrap}
+#energy-orb{width:78px;height:78px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#ffe9b0,#ffb347 42%,#e64a1f 78%);border:3px solid #ffe2ae;
+  box-shadow:0 0 30px #ff8c4288,0 10px 22px #000a;color:#431407}
+#energy-num{font-size:1.85rem;font-weight:900;line-height:.95}
+#energy-orb small{font-weight:900;letter-spacing:1.5px;font-size:.62rem}
+#pile-info{display:flex;flex-direction:column;gap:6px}
+.pile-btn{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:9px;padding:4px 11px;font-size:.9rem;font-weight:800;text-align:left}
+.pile-btn:hover{border-color:var(--gold)}
+#combat-log{flex:1;min-width:220px;background:#0007;border:1.5px solid #ffffff26;border-radius:12px;padding:10px 14px;
+  color:#ffe9cf;font-weight:700;min-height:48px;display:flex;align-items:center}
+.btn-end{font-size:1.12rem;padding:13px 24px;flex:none}
+#target-hint{text-align:center;color:#ffe2ae;font-weight:900;font-size:1.05rem;margin-top:8px}
+
+/* hand + cards */
+#hand{display:flex;justify-content:center;align-items:flex-end;gap:11px;flex-wrap:nowrap;padding:13px 4px 4px;min-height:202px}
+.card{width:158px;height:194px;border-radius:15px;position:relative;flex:none;cursor:pointer;user-select:none;
+  background:linear-gradient(165deg,#4b2b3d,#2a1626 70%);border:2.5px solid #a9745c;
+  box-shadow:0 12px 24px #000b;transition:transform .15s,box-shadow .15s,border-color .15s;
+  display:flex;flex-direction:column;padding:8px 10px;text-align:center}
+.card:hover{transform:translateY(-16px) scale(1.05);z-index:4}
+.card.selected{transform:translateY(-24px) scale(1.08);border-color:#ffd27a;box-shadow:0 0 0 3px #ffd27a88,0 18px 34px #000}
+.card.unplayable{filter:grayscale(.75) brightness(.72);cursor:not-allowed}
+.card.unplayable:hover{transform:none}
+.card.attack{border-color:#e0654a}.card.skill{border-color:#5aa7d6}.card.power{border-color:#b98ce8}.card.curse{border-color:#7ee08a;background:linear-gradient(165deg,#22331f,#141f16)}
+.card.rare{box-shadow:0 0 18px #ffb34777,0 12px 24px #000b}
+.card-cost{position:absolute;top:-9px;left:-9px;width:37px;height:37px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#ffe9b0,#ffb347 45%,#e64a1f);border:2.5px solid #fff0d0;
+  color:#431407;font-weight:900;font-size:1.18rem;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px #000a}
+.card-name{font-weight:900;font-size:.97rem;line-height:1.15;min-height:31px;color:#fff3da;padding:0 21px}
+.card-name .up{color:#7be495}
+.card-art{font-size:2.35rem;line-height:1.2;background:#0006;border:1.5px solid #ffffff2c;border-radius:10px;padding:4px 0;margin:3px 0 5px}
+.card-type{font-size:.66rem;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+.card-text{font-size:.85rem;line-height:1.33;margin-top:4px;color:#f8ecd7}
+.card-text b{color:#ffd27a}
+.card-key{position:absolute;bottom:6px;right:8px;color:#ffffff88;font-size:.78rem;font-weight:800}
+.card.static{cursor:default}.card.static:hover{transform:translateY(-6px)}
+.card .price{position:absolute;bottom:6px;left:8px;color:var(--gold);font-weight:900}
+.choice-cards{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+
+@media (max-width:900px){
+  #battlefield{min-height:340px}
+  #player-zone{left:2%;width:150px}#player-sprite{font-size:4.2rem}
+  .enemy{width:140px}.enemy .sprite{font-size:3.9rem}.enemy.boss{width:170px}.enemy.boss .sprite{font-size:5rem}
+  .card{width:142px;height:206px}.card-art{font-size:2.4rem}
+  #energy-orb{width:76px;height:76px}#energy-num{font-size:1.7rem}
+}
