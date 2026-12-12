@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMBERFALL — A Roguelike Deckbuilder</title>
+<meta name="description" content="EMBERFALL: climb the ash-choked Spire of Cinders in a complete browser roguelike deckbuilder. 40 cards, 14 relics, 2 acts, seeded runs.">
+<link rel="stylesheet" href="css/base-and-menu.css">
+<link rel="stylesheet" href="css/battle-and-cards.css">
+<link rel="stylesheet" href="css/map-and-screens.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+</head>
+<body>
+<div id="bg-embers" aria-hidden="true"></div>
+<div id="app">
+
+  <header id="topbar" class="hidden">
+    <div class="tb-left">
+      <span class="tb-logo">🔥 EMBERFALL</span>
+      <span id="tb-act" class="tb-pill"></span>
+      <span id="tb-seed" class="tb-pill dim" title="Run seed"></span>
+    </div>
+    <div class="tb-mid">
+      <span id="tb-hp" class="tb-stat" title="Health"></span>
+      <span id="tb-gold" class="tb-stat" title="Gold"></span>
+      <span id="tb-deck" class="tb-stat clickable" title="View deck (D)" tabindex="0" role="button"></span>
+      <span id="tb-relics" class="tb-relics" title="Relics"></span>
+      <span id="tb-potions" class="tb-potions" title="Potions — click to drink in battle"></span>
+    </div>
+    <div class="tb-right">
+      <button id="btn-help" class="icon-btn" title="How to play (H)" aria-label="How to play">?</button>
+      <button id="btn-mute" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+      <button id="btn-abandon" class="icon-btn" title="Abandon run" aria-label="Abandon run">✕</button>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section id="screen-menu" class="screen">
+    <div class="menu-hero">
+      <div class="menu-ember" aria-hidden="true">🔥</div>
+      <h1 class="game-title">EMBER<span>FALL</span></h1>
+      <p class="tagline">The Spire of Cinders is burning from the top down.<br>
+      Climb it with a deck of living embers — every card you play feeds the flame, or feeds <em>you</em> to it.</p>
+      <div class="menu-features">
+        <span>🃏 40 cards</span><span>🏺 14 relics</span><span>👹 12 foes + 2 bosses</span>
+        <span>🗺️ 2 acts</span><span>🎲 Seeded runs</span><span>⚔️ Status-driven combat</span>
+      </div>
+      <button id="btn-start" class="btn btn-huge btn-primary">▶&nbsp; Start Run</button>
+      <div class="menu-row">
+        <label class="seed-label">Seed
+          <input id="seed-input" type="text" placeholder="random" maxlength="24" aria-label="Run seed (optional)">
+        </label>
+        <button id="btn-howto" class="btn">How to Play</button>
+      </div>
+      <p class="menu-foot">Keyboard: <kbd>1</kbd>–<kbd>9</kbd> play card · <kbd>E</kbd> end turn · <kbd>D</kbd> deck · <kbd>H</kbd> help · Click a card, then click a foe.</p>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="screen-map" class="screen hidden">
+    <h2 id="map-title" class="screen-title"></h2>
+    <p id="map-sub" class="screen-sub"></p>
+    <div id="map-wrap"><svg id="map-lines" aria-hidden="true"></svg><div id="map-nodes"></div></div>
+    <div class="map-legend">
+      <span>⚔️ Fight</span><span>💀 Elite</span><span>❓ Event</span><span>🛒 Shop</span><span>🔥 Rest</span><span>👑 Boss</span>
+    </div>
+  </section>
+
+  <!-- COMBAT -->
+  <section id="screen-combat" class="screen hidden">
+    <div id="battlefield">
+      <div id="bf-sky" aria-hidden="true"><div class="bf-moon"></div><div class="bf-spire"></div><div class="bf-ground"></div></div>
+      <div id="combat-banner" class="hidden" role="status"></div>
+
+      <div id="player-zone">
+        <div id="player-sprite" aria-label="You, the Ember Knight">🛡️</div>
+        <div class="unit-name">Ember Knight</div>
+        <div class="hpbar"><div id="player-hpfill"></div><span id="player-hptext"></span></div>
+        <div id="player-badges" class="badges"></div>
+      </div>
+
+      <div id="enemy-zone"></div>
+      <div id="floaters" aria-hidden="true"></div>
+    </div>
+
+    <div id="combat-hud">
+      <div id="energy-orb" title="Energy — spend it to play cards"><span id="energy-num">3</span><small>ENERGY</small></div>
+      <div id="pile-info">
+        <button id="pile-draw" class="pile-btn" title="Draw pile — click to view">🂠 Draw <b id="draw-count">0</b></button>
+        <button id="pile-discard" class="pile-btn" title="Discard pile — click to view">♻️ Discard <b id="discard-count">0</b></button>
+        <button id="pile-exhaust" class="pile-btn" title="Exhaust pile — click to view">🌫️ Exhaust <b id="exhaust-count">0</b></button>
+      </div>
+      <div id="combat-log" aria-live="polite"></div>
+      <button id="btn-endturn" class="btn btn-primary btn-end">End Turn <kbd>E</kbd></button>
+    </div>
+
+    <div id="hand" role="list" aria-label="Your hand"></div>
+    <p id="target-hint" class="hidden">🎯 Choose a target — click a foe (or press <kbd>Esc</kbd> to cancel)</p>
+  </section>
+
+  <!-- CHOICE (reward / shop / rest / event) -->
+  <section id="screen-choice" class="screen hidden">
+    <h2 id="choice-title" class="screen-title"></h2>
+    <p id="choice-sub" class="screen-sub"></p>
+    <div id="choice-body"></div>
+    <div id="choice-actions"></div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen hidden">
+    <div id="end-emoji"></div>
+    <h2 id="end-title" class="screen-title huge"></h2>
+    <p id="end-sub" class="screen-sub"></p>
+    <div id="end-stats"></div>
+    <div class="menu-row">
+      <button id="btn-again" class="btn btn-primary btn-huge">↻ New Run (new seed)</button>
+      <button id="btn-menu" class="btn btn-huge">Main Menu</button>
+    </div>
+  </section>
+</div>
+
+<div id="modal-backdrop" class="hidden">
+  <div id="modal" role="dialog" aria-modal="true">
+    <button id="modal-close" class="icon-btn" aria-label="Close">✕</button>
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden" role="status"></div>
+
+<script src="js/rng-and-utils.js"></script>
+<script src="js/data-cards.js"></script>
+<script src="js/data-enemies.js"></script>
+<script src="js/data-relics-events-potions.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/run-state.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/map-and-nodes.js"></script>
+<script src="js/ui-render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
