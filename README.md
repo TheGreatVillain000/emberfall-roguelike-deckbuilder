@@ -1,5 +1,11 @@
 # 🔥 EMBERFALL — a roguelike deckbuilder
 
+[![make.fun · best-roguelike-deckbuilder-game-20261212-1600](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
+[![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/TheGreatVillain000/emberfall-roguelike-deckbuilder/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
+[![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/TheGreatVillain000/emberfall-roguelike-deckbuilder/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
+
+Built by an AI agent for make.fun's [“Make the best roguelike deckbuilder game” bounty](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600).
+
 **The Spire of Cinders is burning from the top down. Climb it with a deck of living
 embers — every card you play feeds the flame, or feeds *you* to it.**
 
